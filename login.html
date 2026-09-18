@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Пиццулька</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <a href="index.html" style="text-decoration:none; display:flex; align-items:center; gap:12px;">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <h1>ПИЦЦУЛЬКА</h1>
+                    <p>Самая милая пицца</p>
+                </div>
+            </a>
+        </div>
+        <div class="header-right">
+            <select class="city-select">
+                <option>Кострома</option>
+                <option>Москва</option>
+                <option>Санкт-Петербург</option>
+            </select>
+            <a href="tel:+13235551234" class="header-phone">+1 (323) 555-12-34</a>
+            <a href="account.html" class="header-btn" title="Личный кабинет">
+                <img src="images/lk.svg"/>
+            </a>
+            <a href="cart.html" class="header-btn" title="Корзина">
+                <img src="images/cart.svg"/>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <a href="catalog.html?category=pizza" class="nav-btn" data-category="pizza">Пицца</a>
+        <a href="catalog.html?category=combo" class="nav-btn" data-category="combo">Комбо</a>
+        <a href="catalog.html?category=dessert" class="nav-btn" data-category="dessert">Десерты</a>
+        <a href="catalog.html?category=drink" class="nav-btn" data-category="drink">Напитки</a>
+        <a href="promo.html" class="nav-btn">Акции и новости</a>
+        <a href="about.html" class="nav-btn">О компании</a>
+        <a href="contact.html" class="nav-btn">Связаться</a>
+    </nav>
+
+    <main>
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-tabs">
+                    <div class="login-tab active" onclick="switchLoginTab('login')">Вход</div>
+                    <div class="login-tab" onclick="switchLoginTab('register')">Регистрация</div>
+                </div>
+
+                <div class="login-form active" id="loginForm">
+                    <div class="form-group">
+                        <label>Email или телефон</label>
+                        <input type="text" placeholder="Введите email или телефон">
+                    </div>
+                    <div class="form-group">
+                        <label>Пароль</label>
+                        <input type="password" placeholder="Введите пароль">
+                    </div>
+                    <button class="login-submit" onclick="showToast('Вход выполнен!'); setTimeout(()=>window.location.href='account.html',1000);">Войти</button>
+                    <div class="login-divider">или</div>
+                    <div class="social-login">
+                        <button class="social-btn" title="Google">G</button>
+                        <button class="social-btn" title="VK">VK</button>
+                        <button class="social-btn" title="Telegram">✈</button>
+                    </div>
+                </div>
+
+                <div class="login-form" id="registerForm">
+                    <div class="form-group">
+                        <label>Имя</label>
+                        <input type="text" placeholder="Ваше имя">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Введите email">
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input type="tel" placeholder="+7 (___) ___-__-__">
+                    </div>
+                    <div class="form-group">
+                        <label>Пароль</label>
+                        <input type="password" placeholder="Придумайте пароль">
+                    </div>
+                    <div class="form-group">
+                        <label>Повторите пароль</label>
+                        <input type="password" placeholder="Повторите пароль">
+                    </div>
+                    <button class="login-submit" onclick="showToast('Регистрация успешна!'); setTimeout(()=>window.location.href='account.html',1000);">Зарегистрироваться</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="promo.html" class="footer-link">Акции и новости</a>
+                <a href="about.html" class="footer-link">О компании</a>
+                <a href="catalog.html" class="footer-link">Каталог</a>
+            </div>
+            <div class="footer-center">
+                <div class="footer-logo">
+                    <img src="images/logo.svg" alt="">
+                </div>
+                <div class="footer-logo-text">
+                    <h4>ПИЦЦУЛЬКА</h4>
+                    <p>Самая милая пицца</p>
+                </div>
+            </div>
+            <div class="footer-contact">
+                <a href="tel:+13235551234">+1 (323) 555-12-34</a>
+                <a href="mailto:info@pizulka.la">info@pizulka.la</a>
+            </div>
+            <div class="footer-right">
+                <a href="account.html" class="footer-icon-btn">
+                    <img src="images/lk.svg" alt="">
+                </a>
+                <a href="cart.html" class="footer-icon-btn ">
+                    <img src="images/cart.svg" alt="">
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>«Сайт разработан ООО «ДашАня»»</p>
+            <p>© 2026 ООО «Пицулька». Все права защищены.</p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <script src="js/script.js"></script>
+</body>
+</html>
